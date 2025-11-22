@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Todo List App</title>
+</head>
+<body style="background-color: lightcyan;">
+
+    <center>
+        <h1>MY TO DO LIST</h1>
+        <hr>
+    </center>
+
+    <h3>Current Items:</h3>
+
+    <table border="1" width="100%" style="background-color: white;">
+        <thead>
+            <tr style="background-color: lightgrey;">
+                <th>ID</th>
+                <th>Task</th>
+                <th>Email</th>
+                <th>Priority</th>
+                <th>Delete?</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in to_do_list %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ item.task }}</td>
+                <td>{{ item.email }}</td>
+                <td>{{ item.priority }}</td>
+                <td>
+                    <form action="/delete" method="post">
+                        <input type="hidden" name="id_to_delete" value="{{ loop.index0 }}">
+                        <input type="submit" value="Delete X">
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <br><br>
+    <hr>
+
+    <div style="background-color: yellow; padding: 10px; border: 2px solid black;">
+        <h3>Enter New Data:</h3>
+        <form action="/submit" method="post">
+            Task Name: <input type="text" name="task"> <br><br>
+            
+            Email: <input type="text" name="email"> <br><br>
+            
+            Priority: 
+            <select name="priority">
+                <option value="Low">Low</option>
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+            </select> 
+            <br><br>
+
+            <input type="submit" value="Click to Add Item">
+        </form>
+    </div>
+
+    <br>
+
+    <form action="/save" method="post">
+        <input type="submit" value="SAVE LIST TO FILE" style="width: 100%; height: 30px; background-color: lightgreen;">
+    </form>
+
+    <br>
+
+    <form action="/clear" method="post">
+        <input type="submit" value="CLEAR EVERYTHING" style="width: 100%; height: 30px; background-color: red; color: white;">
+    </form>
+
+</body>
+</html>
